@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏏 Cricket Live Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&family=Barlow+Condensed:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #04080f;
+    --bg2: #070e1c;
+    --bg3: #0b1526;
+    --card: #0d1a30;
+    --card2: #0f1f38;
+    --green: #00e676;
+    --cyan: #18e8ff;
+    --gold: #ffcc00;
+    --red: #ff3358;
+    --orange: #ff7300;
+    --text: #deeeff;
+    --muted: #4d6f96;
+    --border: rgba(24,232,255,0.1);
+    --border2: rgba(24,232,255,0.06);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    font-family: 'Barlow Condensed', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 10% 0%, rgba(24,232,255,0.04) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 90% 100%, rgba(0,230,118,0.04) 0%, transparent 70%),
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(24,232,255,0.012) 60px, rgba(24,232,255,0.012) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(24,232,255,0.012) 60px, rgba(24,232,255,0.012) 61px);
+    pointer-events: none; z-index: 0;
+  }
+  .header {
+    position: sticky; top: 0; z-index: 200;
+    background: rgba(4,8,15,0.94);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px; height: 62px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-icon {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, #00e676, #18e8ff);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; box-shadow: 0 0 24px rgba(0,230,118,0.3);
+  }
+  .brand-name {
+    font-family: 'Orbitron', monospace; font-size: 17px; font-weight: 900;
+    background: linear-gradient(90deg, #00e676, #18e8ff);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 3px;
+  }
+  .live-badge {
+    display: flex; align-items: center; gap: 6px;
+    font-family: 'Rajdhani', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    color: var(--red); background: rgba(255,51,88,0.1); border: 1px solid rgba(255,51,88,0.3);
+    padding: 5px 12px; border-radius: 20px;
+  }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--red);
+    animation: livePulse 1.2s ease-in-out infinite; box-shadow: 0 0 8px var(--red);
+  }
+  @keyframes livePulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.4);opacity:0.6} }
+  .crex-credit { font-family: 'Rajdhani', sans-serif; font-size: 12px; color: var(--muted); }
+  .crex-credit a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+
+  /* URL SECTION */
+  .url-section { position: relative; z-index: 1; padding: 24px 24px 0; max-width: 900px; margin: 0 auto; }
+  .url-box {
+    background: var(--card); border: 1px solid rgba(24,232,255,0.18);
+    border-radius: 16px; padding: 20px 22px; position: relative; overflow: hidden;
+  }
+  .url-box::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  }
+  .url-label {
+    font-family: 'Orbitron', monospace; font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    color: var(--cyan); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+  }
+  .url-label span {
+    background: rgba(24,232,255,0.1); border: 1px solid rgba(24,232,255,0.2);
+    padding: 2px 10px; border-radius: 10px;
+  }
+  .url-input-row { display: flex; gap: 10px; }
+  .url-input {
+    flex: 1; background: rgba(0,0,0,0.3); border: 1px solid rgba(24,232,255,0.15);
+    border-radius: 10px; padding: 12px 16px;
+    font-family: 'Rajdhani', sans-serif; font-size: 14px; font-weight: 500;
+    color: var(--text); outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .url-input::placeholder { color: var(--muted); }
+  .url-input:focus { border-color: rgba(24,232,255,0.4); box-shadow: 0 0 0 3px rgba(24,232,255,0.06); }
+  .load-btn {
+    background: linear-gradient(135deg, #00c864, #18e8ff); border: none; border-radius: 10px;
+    padding: 12px 26px; font-family: 'Orbitron', monospace; font-size: 12px; font-weight: 700;
+    color: #04080f; cursor: pointer; letter-spacing: 1.5px; white-space: nowrap;
+    box-shadow: 0 4px 20px rgba(0,200,100,0.3); transition: all 0.2s;
+  }
+  .load-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(0,200,100,0.45); }
+  .load-btn:active { transform: scale(0.97); }
+  .load-btn:disabled { opacity: 0.5; pointer-events: none; }
+  .bottom-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 12px; flex-wrap: wrap; gap: 8px;
+  }
+  .auto-row {
+    display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;
+    font-family: 'Rajdhani', sans-serif; font-size: 13px; color: var(--muted);
+  }
+  .toggle {
+    width: 36px; height: 20px; background: rgba(24,232,255,0.08);
+    border: 1px solid rgba(24,232,255,0.2); border-radius: 10px; position: relative; transition: all 0.2s;
+  }
+  .toggle.on { background: rgba(0,230,118,0.2); border-color: var(--green); }
+  .toggle::after {
+    content: ''; position: absolute; left: 3px; top: 3px; width: 12px; height: 12px;
+    background: var(--muted); border-radius: 50%; transition: all 0.2s;
+  }
+  .toggle.on::after { transform: translateX(16px); background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .refresh-hint { font-size: 12px; color: var(--green); font-weight: 600; }
+  .last-updated { font-family: 'Rajdhani', sans-serif; font-size: 12px; color: var(--muted); }
+
+  /* MAIN */
+  .main { position: relative; z-index: 1; max-width: 900px; margin: 22px auto; padding: 0 24px 48px; }
+
+  /* STATE BOXES */
+  .state-box {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 60px 24px; text-align: center;
+  }
+  .state-icon { font-size: 56px; margin-bottom: 16px; }
+  .state-title { font-family: 'Orbitron', monospace; font-size: 14px; font-weight: 700; letter-spacing: 2px; margin-bottom: 8px; }
+  .state-msg { font-size: 15px; color: var(--muted); line-height: 1.5; max-width: 420px; margin: 0 auto; }
+  .spinner {
+    width: 48px; height: 48px; border: 3px solid rgba(24,232,255,0.1);
+    border-top-color: var(--cyan); border-radius: 50%;
+    animation: spin 0.7s linear infinite; margin: 0 auto 16px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* SCOREBOARD */
+  #scoreboard { animation: fadeUp 0.4s ease; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+  .match-meta {
+    background: linear-gradient(90deg, rgba(7,14,28,0.95), rgba(11,21,38,0.95));
+    border: 1px solid var(--border); border-radius: 16px 16px 0 0;
+    padding: 13px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .match-series { font-family: 'Rajdhani', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; }
+  .match-num { font-family: 'Orbitron', monospace; font-size: 11px; color: var(--cyan); background: rgba(24,232,255,0.08); border: 1px solid rgba(24,232,255,0.2); padding: 3px 10px; border-radius: 8px; }
+
+  .score-card { background: var(--card); border: 1px solid var(--border); border-top: none; position: relative; overflow: hidden; }
+
+  .teams-row { display: grid; grid-template-columns: 1fr 150px 1fr; align-items: center; padding: 28px 24px 18px; gap: 12px; }
+  .team { display: flex; align-items: center; gap: 14px; }
+  .team.bowling-team { flex-direction: row-reverse; }
+  .team-logo {
+    width: 56px; height: 56px; border-radius: 50%; background: var(--bg3);
+    border: 2px solid rgba(255,255,255,0.07); object-fit: contain; padding: 4px; flex-shrink: 0;
+  }
+  .team-logo-fallback {
+    width: 56px; height: 56px; border-radius: 50%; background: var(--bg3);
+    border: 2px solid rgba(255,255,255,0.07); display: flex; align-items: center;
+    justify-content: center; font-size: 24px; flex-shrink: 0;
+  }
+  .team-details { flex: 1; min-width: 0; }
+  .team.bowling-team .team-details { text-align: right; }
+  .team-shortname { font-family: 'Orbitron', monospace; font-size: 16px; font-weight: 900; color: var(--text); letter-spacing: 1px; line-height: 1; }
+  .team-score-val {
+    font-family: 'Orbitron', monospace; font-size: 32px; font-weight: 900; color: var(--gold);
+    line-height: 1; letter-spacing: 1px; text-shadow: 0 0 30px rgba(255,204,0,0.35); margin: 4px 0 2px;
+  }
+  .team-overs { font-family: 'Rajdhani', sans-serif; font-size: 14px; color: var(--muted); font-weight: 600; }
+
+  .vs-center { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .vs-label { font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 3px; }
+  .match-status-pill { font-family: 'Rajdhani', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1px; padding: 5px 14px; border-radius: 20px; text-align: center; text-transform: uppercase; white-space: nowrap; }
+  .status-live { background: rgba(255,51,88,0.15); border: 1px solid rgba(255,51,88,0.4); color: var(--red); animation: sPulse 2s infinite; }
+  @keyframes sPulse { 0%,100%{box-shadow:0 0 0 0 rgba(255,51,88,0.3)} 50%{box-shadow:0 0 0 5px rgba(255,51,88,0)} }
+  .status-completed { background: rgba(0,230,118,0.1); border: 1px solid rgba(0,230,118,0.3); color: var(--green); }
+  .status-upcoming { background: rgba(24,232,255,0.1); border: 1px solid rgba(24,232,255,0.3); color: var(--cyan); }
+  .crr-box { font-family: 'Orbitron', monospace; font-size: 14px; font-weight: 700; color: var(--cyan); text-align: center; }
+  .crr-box small { display: block; font-family: 'Rajdhani', sans-serif; font-size: 10px; color: var(--muted); font-weight: 600; letter-spacing: 1.5px; margin-bottom: 1px; }
+
+  .toss-bar {
+    margin: 0 22px 14px; background: rgba(255,204,0,0.05); border: 1px solid rgba(255,204,0,0.12);
+    border-radius: 8px; padding: 8px 14px; font-family: 'Rajdhani', sans-serif; font-size: 14px;
+    color: var(--muted); display: flex; align-items: center; gap: 8px;
+  }
+  .toss-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: var(--gold); text-transform: uppercase; background: rgba(255,204,0,0.1); padding: 2px 8px; border-radius: 4px; flex-shrink: 0; }
+
+  .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border2); border-bottom: 1px solid var(--border2); background: rgba(0,0,0,0.12); }
+  .stat-item { padding: 12px 10px; text-align: center; border-right: 1px solid var(--border2); }
+  .stat-item:last-child { border-right: none; }
+  .stat-label { font-family: 'Rajdhani', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: var(--muted); text-transform: uppercase; margin-bottom: 3px; }
+  .stat-value { font-family: 'Orbitron', monospace; font-size: 16px; font-weight: 700; color: var(--cyan); }
+
+  .wicket-bar { padding: 9px 20px; background: rgba(255,51,88,0.04); border-bottom: 1px solid rgba(255,51,88,0.1); font-family: 'Rajdhani', sans-serif; font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .wicket-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: var(--red); background: rgba(255,51,88,0.1); border: 1px solid rgba(255,51,88,0.2); padding: 2px 9px; border-radius: 4px; text-transform: uppercase; flex-shrink: 0; }
+
+  .players-section { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid var(--border2); }
+  .player-block { padding: 18px 16px; border-right: 1px solid var(--border2); position: relative; transition: background 0.2s; }
+  .player-block:last-child { border-right: none; }
+  .player-block:hover { background: rgba(24,232,255,0.02); }
+  .player-role-tag { display: inline-flex; align-items: center; gap: 5px; font-family: 'Rajdhani', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 9px; border-radius: 5px; margin-bottom: 10px; }
+  .role-bat { background: rgba(255,204,0,0.12); border: 1px solid rgba(255,204,0,0.25); color: var(--gold); }
+  .role-bowl { background: rgba(0,230,118,0.1); border: 1px solid rgba(0,230,118,0.25); color: var(--green); }
+  .player-name-text { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .player-score-big { font-family: 'Orbitron', monospace; font-size: 25px; font-weight: 900; line-height: 1; margin-bottom: 8px; }
+  .bat-score { color: var(--gold); text-shadow: 0 0 20px rgba(255,204,0,0.3); }
+  .bowl-score { color: var(--green); text-shadow: 0 0 20px rgba(0,230,118,0.3); }
+  .player-mini-stats { display: flex; flex-wrap: wrap; gap: 5px; }
+  .mini-chip { font-family: 'Rajdhani', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 4px; }
+  .mini-chip b { color: var(--text); font-weight: 700; }
+
+  .over-row { border-top: 1px solid var(--border2); padding: 11px 18px; display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.1); flex-wrap: wrap; }
+  .over-tag { font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; margin-right: 4px; }
+  .ball-chip { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Rajdhani', sans-serif; font-size: 13px; font-weight: 700; transition: transform 0.15s; cursor: default; }
+  .ball-chip:hover { transform: scale(1.15); }
+  .b-dot { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); color: var(--muted); }
+  .b-run { background: rgba(24,232,255,0.12); border: 1px solid rgba(24,232,255,0.25); color: var(--cyan); }
+  .b-four { background: rgba(0,230,118,0.18); border: 1px solid rgba(0,230,118,0.4); color: var(--green); }
+  .b-six { background: rgba(255,204,0,0.18); border: 1px solid rgba(255,204,0,0.4); color: var(--gold); box-shadow: 0 0 10px rgba(255,204,0,0.2); }
+  .b-wicket { background: rgba(255,51,88,0.18); border: 1px solid rgba(255,51,88,0.4); color: var(--red); box-shadow: 0 0 10px rgba(255,51,88,0.2); }
+  .b-extra { background: rgba(255,115,0,0.15); border: 1px solid rgba(255,115,0,0.3); color: var(--orange); }
+
+  .result-banner { margin: 0 20px 14px; background: linear-gradient(135deg, rgba(0,230,118,0.1), rgba(24,232,255,0.08)); border: 1px solid rgba(0,230,118,0.25); border-radius: 10px; padding: 12px 18px; font-family: 'Orbitron', monospace; font-size: 13px; font-weight: 700; color: var(--green); text-align: center; letter-spacing: 1px; }
+
+  .commentary-section { background: var(--card); border: 1px solid var(--border); border-top: none; border-radius: 0 0 20px 20px; }
+  .comm-header { padding: 13px 20px; border-bottom: 1px solid var(--border2); display: flex; align-items: center; justify-content: space-between; }
+  .comm-title { font-family: 'Orbitron', monospace; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--cyan); }
+  .crex-open-btn { font-family: 'Rajdhani', sans-serif; font-size: 12px; font-weight: 700; color: var(--cyan); text-decoration: none; border: 1px solid rgba(24,232,255,0.25); padding: 5px 14px; border-radius: 7px; transition: all 0.2s; }
+  .crex-open-btn:hover { background: rgba(24,232,255,0.08); }
+
+  .proj-section { background: var(--card); border: 1px solid var(--border); border-top: none; padding: 16px 20px; }
+  .proj-title { font-family: 'Orbitron', monospace; font-size: 10px; font-weight: 700; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-bottom: 12px; }
+  .proj-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .proj-cell { background: rgba(0,0,0,0.2); border: 1px solid var(--border2); border-radius: 10px; padding: 12px 8px; text-align: center; }
+  .proj-cell-label { font-family: 'Rajdhani', sans-serif; font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; }
+  .proj-rr { font-family: 'Orbitron', monospace; font-size: 12px; font-weight: 700; color: var(--cyan); margin-bottom: 3px; }
+  .proj-score { font-family: 'Orbitron', monospace; font-size: 20px; font-weight: 900; color: var(--gold); }
+
+  .timer-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 0 2px; font-family: 'Rajdhani', sans-serif; font-size: 12px; color: var(--muted); }
+  .timer-bar-wrap { flex: 1; height: 3px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden; }
+  .timer-bar-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--cyan)); border-radius: 3px; transition: width 1s linear; }
+
+  @media(max-width:680px) {
+    .header { padding: 0 14px; }
+    .brand-name { font-size: 14px; letter-spacing: 2px; }
+    .teams-row { grid-template-columns: 1fr 80px 1fr; gap: 6px; padding: 18px 14px 14px; }
+    .team-score-val { font-size: 24px; }
+    .team-logo, .team-logo-fallback { width: 40px; height: 40px; font-size: 18px; }
+    .players-section { grid-template-columns: 1fr; }
+    .player-block { border-right: none; border-bottom: 1px solid var(--border2); }
+    .stats-bar { grid-template-columns: repeat(2,1fr); }
+    .proj-grid { grid-template-columns: repeat(2,1fr); }
+    .url-section, .main { padding-left: 14px; padding-right: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a class="brand" href="#">
+    <div class="brand-icon">🏏</div>
+    <div class="brand-name">CREX LIVE</div>
+  </a>
+  <div style="display:flex;align-items:center;gap:14px">
+    <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+    <div class="crex-credit">Data: <a href="https://crex.com" target="_blank">crex.com</a></div>
+  </div>
+</div>
+
+<div class="url-section">
+  <div class="url-box">
+    <div class="url-label"><span>CREX MATCH LINK</span> — Koi bhi crex.com match link paste karo</div>
+    <div class="url-input-row">
+      <input class="url-input" id="matchUrl" type="text"
+        placeholder="https://crex.com/scoreboard/.../live"
+        value="https://crex.com/scoreboard/10TH/2F6/9th-Match/1F3/1F1/mm-vs-tnt-9th-match-thunderbolt-t10-league-2026/live"
+      />
+      <button class="load-btn" id="loadBtn" onclick="loadMatch()">▶ LOAD</button>
+    </div>
+    <div class="bottom-row">
+      <div class="auto-row" onclick="toggleAutoRefresh()">
+        <div class="toggle" id="toggleEl"></div>
+        <span>Auto Refresh</span>
+        <span class="refresh-hint" id="refreshHint" style="display:none">● every 15s</span>
+      </div>
+      <div class="last-updated" id="lastUpdated"></div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div id="stateContainer">
+    <div class="state-box">
+      <div class="state-icon">🏏</div>
+      <div class="state-title" style="color:var(--cyan)">READY</div>
+      <div class="state-msg">Upar crex.com match link paste karo aur LOAD dabao</div>
+    </div>
+  </div>
+  <div id="scoreboard" style="display:none"></div>
+  <div class="timer-row" id="timerRow" style="display:none">
+    <span id="timerLabel">Refreshing in 15s</span>
+    <div class="timer-bar-wrap"><div class="timer-bar-fill" id="timerFill" style="width:100%"></div></div>
+  </div>
+</div>
+
+<script>
+let autoRefresh = false;
+let autoInt = null;
+let timerInt = null;
+let timerSec = 15;
+const PROXY = 'https://api.allorigins.win/get?url=';
+
+function normalizeUrl(u) {
+  u = u.trim();
+  if (!u.startsWith('http')) u = 'https://' + u;
+  u = u.replace(/\/(scorecard|info|commentary)(\?.*)?$/, '/live');
+  if (u.includes('/scoreboard/') && !u.match(/\/(live|scorecard|info|commentary)(\?.*)?$/)) u += '/live';
+  return u;
+}
+
+async function loadMatch() {
+  const raw = document.getElementById('matchUrl').value;
+  if (!raw.trim()) return alert('Please enter a crex.com link');
+  const url = normalizeUrl(raw);
+  document.getElementById('matchUrl').value = url;
+  document.getElementById('loadBtn').disabled = true;
+  document.getElementById('loadBtn').textContent = '...';
+  await fetchAndRender(url);
+  document.getElementById('loadBtn').disabled = false;
+  document.getElementById('loadBtn').textContent = '▶ LOAD';
+}
+
+async function fetchAndRender(url) {
+  showLoading();
+  try {
+    const r = await fetch(PROXY + encodeURIComponent(url), { signal: AbortSignal.timeout(14000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json();
+    if (!j.contents) throw new Error('Empty');
+    renderDashboard(parseCrex(j.contents, url));
+    const now = new Date();
+    document.getElementById('lastUpdated').textContent = 'Updated: ' + now.toLocaleTimeString();
+  } catch(e) {
+    showError(url);
+  }
+}
+
+function parseCrex(html, url) {
+  const doc = (new DOMParser()).parseFromString(html, 'text/html');
+  const text = doc.body ? doc.body.innerText : '';
+
+  // Title
+  const tM = html.match(/<title[^>]*>([^<]+)<\/title>/i);
+  const pageTitle = tM ? tM[1].replace('- CREX','').trim() : '';
+
+  // H1 match heading
+  const h1M = html.match(/<h1[^>]*>([^<]+)<\/h1>/i);
+  const matchHeading = h1M ? h1M[1].replace(' live','').trim() : '';
+
+  // Score from title: "MM 14-0 (1.0) (...) vs..."
+  const sM = pageTitle.match(/^(\w+)\s+([\d]+[-/][\d]*)\s*\(([\d.]+)\)/);
+  const battingTeam = sM ? sM[1] : '';
+  const score = sM ? sM[2] : '';
+  const overs = sM ? sM[3] : '';
+
+  // CRR
+  const crrM = text.match(/CRR\s*:\s*([\d.]+)/i);
+  const crr = crrM ? crrM[1] : '—';
+
+  // Toss
+  const tossM = text.match(/(\w[\w\s]+)\s+opt to\s+(Bat|Bowl)/i);
+  const tossText = tossM ? `${tossM[1].trim()} opt to ${tossM[2]}` : '';
+
+  // Partnership
+  const pM = text.match(/P['']ship\s*:\s*([\d]+)\s*\(([\d]+)\)/i);
+  const partnership = pM ? `${pM[1]}(${pM[2]})` : '';
+
+  // Batsmen: "A Chandela\n8\n(4)\n[A Chandela...]\nAtul Chandela\n8(4)\n4s: 2\n6s: 0\nSR:200.00"
+  const batsmenData = [];
+  // Try rich pattern from text
+  const batBlocks = text.match(/([A-Z][a-z]+ [A-Z][a-z]+)\n(\d+)\((\d+)\)\n4s:\s+(\d+)\n6s:\s+(\d+)\nSR:([\d.]+)/g) || [];
+  batBlocks.forEach(b => {
+    const m = b.match(/([A-Z][a-z]+ [A-Z][a-z]+)\n(\d+)\((\d+)\)\n4s:\s+(\d+)\n6s:\s+(\d+)\nSR:([\d.]+)/);
+    if (m) batsmenData.push({ name: m[1], runs: m[2], balls: m[3], fours: m[4], sixes: m[5], sr: m[6] });
+  });
+
+  // Bowler
+  const bowlerData = [];
+  const bowlBlocks = text.match(/([A-Z][a-z]+ [A-Z][a-z]+)\n(\d+)-(\d+)\(([\d.]+)\)\nEcon:\s+([\d.]+)/g) || [];
+  bowlBlocks.forEach(b => {
+    const m = b.match(/([A-Z][a-z]+ [A-Z][a-z]+)\n(\d+)-(\d+)\(([\d.]+)\)\nEcon:\s+([\d.]+)/);
+    if (m) bowlerData.push({ name: m[1], wickets: m[2], runs: m[3], overs: m[4], econ: m[5] });
+  });
+
+  // Over balls — "Over N\n4\n1\n4\n...\n= 14"
+  const overBalls = [];
+  const ovM = text.match(/Over\s+\d+\n([\s\S]{0,150}?)=\s*\d+/);
+  if (ovM) {
+    ovM[1].trim().split(/\s+/).forEach(v => {
+      if (/^(wd|nb|W|\d)$/i.test(v)) overBalls.push(v);
+    });
+  }
+
+  // Projected
+  let projected = null;
+  const projM = text.match(/([\d.]+)\*\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/);
+  if (projM) {
+    projected = { cur: projM[1], r5: projM[2], r10: projM[3], r15: projM[4] };
+    // Scores row
+    const scM = text.match(/(\d{2,3})\s+(\d{2,3})\s+(\d{2,3})\s+(\d{2,3})/);
+    if (scM) { projected.s5 = scM[1]; projected.s10 = scM[2]; projected.s15 = scM[3]; }
+  }
+
+  // Team codes from URL for logos
+  const up = url.split('/');
+  const t1code = up[7] || '';
+  const t2code = up[8] || '';
+
+  // Series/match num from heading
+  const hParts = matchHeading.split(',');
+  const teamsH = hParts[0] || '';
+  const matchNumH = hParts[1] ? hParts[1].trim() : '';
+  const seriesH = hParts[2] ? hParts[2].trim() : '';
+  const tP = teamsH.split(' vs ');
+  const t1 = tP[0] ? tP[0].trim() : battingTeam;
+  const t2 = tP[1] ? tP[1].trim() : 'TBD';
+
+  return { pageTitle, matchHeading, t1, t2, matchNumH, seriesH, battingTeam, score, overs, crr, tossText, partnership, batsmenData, bowlerData, overBalls, projected, t1code, t2code, url };
+}
+
+function ballClass(v) {
+  if (v === 'W') return 'b-wicket';
+  if (/wd|nb/i.test(v)) return 'b-extra';
+  if (v === '4') return 'b-four';
+  if (v === '6') return 'b-six';
+  if (v === '0') return 'b-dot';
+  return 'b-run';
+}
+
+function renderDashboard(d) {
+  document.getElementById('stateContainer').style.display = 'none';
+  const sb = document.getElementById('scoreboard');
+  sb.style.display = 'block';
+
+  const t1Logo = d.t1code ? `https://cricketvectors.akamaized.net/Teams/${d.t1code}.png` : '';
+  const t2Logo = d.t2code ? `https://cricketvectors.akamaized.net/Teams/${d.t2code}.png` : '';
+
+  const isLive = d.pageTitle.toLowerCase().includes('live') || d.crr !== '—';
+  const statusClass = isLive ? 'status-live' : 'status-completed';
+  const statusText = isLive ? '● LIVE' : 'COMPLETED';
+
+  // batting/bowling detect
+  const isBatting = d.pageTitle.startsWith(d.t1) || d.pageTitle.startsWith(d.battingTeam);
+  const batTeam = isBatting ? d.t1 : d.t2;
+  const bowlTeam = isBatting ? d.t2 : d.t1;
+
+  // Batsmen html
+  let batHtml = '';
+  if (d.batsmenData.length >= 2) {
+    d.batsmenData.slice(0, 2).forEach((b, i) => {
+      batHtml += `<div class="player-block">
+        <div class="player-role-tag role-bat">🏏 BATSMAN${i===0?' ★':''}</div>
+        <div class="player-name-text">${b.name}</div>
+        <div class="player-score-big bat-score">${b.runs}<span style="font-size:15px;color:var(--muted);font-family:'Barlow Condensed'">(${b.balls})</span></div>
+        <div class="player-mini-stats">
+          <div class="mini-chip">4s <b>${b.fours}</b></div>
+          <div class="mini-chip">6s <b>${b.sixes}</b></div>
+          <div class="mini-chip">SR <b>${b.sr}</b></div>
+        </div>
+      </div>`;
+    });
+  } else if (d.batsmenData.length === 1) {
+    const b = d.batsmenData[0];
+    batHtml = `<div class="player-block">
+      <div class="player-role-tag role-bat">🏏 BATSMAN ★</div>
+      <div class="player-name-text">${b.name}</div>
+      <div class="player-score-big bat-score">${b.runs}<span style="font-size:15px;color:var(--muted)">(${b.balls})</span></div>
+      <div class="player-mini-stats"><div class="mini-chip">4s <b>${b.fours}</b></div><div class="mini-chip">6s <b>${b.sixes}</b></div><div class="mini-chip">SR <b>${b.sr}</b></div></div>
+    </div>
+    <div class="player-block"><div class="player-role-tag role-bat">🏏 BATSMAN</div><div class="player-name-text" style="color:var(--muted)">—</div></div>`;
+  } else {
+    batHtml = `<div class="player-block"><div class="player-role-tag role-bat">🏏 BATSMAN</div><div class="player-name-text" style="color:var(--muted)">—</div></div>
+    <div class="player-block"><div class="player-role-tag role-bat">🏏 BATSMAN</div><div class="player-name-text" style="color:var(--muted)">—</div></div>`;
+  }
+
+  let bowlHtml = '';
+  if (d.bowlerData.length > 0) {
+    const b = d.bowlerData[0];
+    bowlHtml = `<div class="player-block">
+      <div class="player-role-tag role-bowl">⚡ BOWLER</div>
+      <div class="player-name-text">${b.name}</div>
+      <div class="player-score-big bowl-score">${b.wickets}-${b.runs}<span style="font-size:15px;color:var(--muted)">(${b.overs})</span></div>
+      <div class="player-mini-stats"><div class="mini-chip">ECON <b>${b.econ}</b></div><div class="mini-chip">OV <b>${b.overs}</b></div></div>
+    </div>`;
+  } else {
+    bowlHtml = `<div class="player-block"><div class="player-role-tag role-bowl">⚡ BOWLER</div><div class="player-name-text" style="color:var(--muted)">—</div></div>`;
+  }
+
+  // Balls
+  let ballsHtml = d.overBalls.map(v => `<div class="ball-chip ${ballClass(v)}">${v==='wd'?'Wd':v}</div>`).join('');
+
+  // Projected
+  let projHtml = '';
+  if (d.projected) {
+    const p = d.projected;
+    projHtml = `<div class="proj-section">
+      <div class="proj-title">📊 Projected Score</div>
+      <div class="proj-grid">
+        <div class="proj-cell"><div class="proj-cell-label">Current</div><div class="proj-rr">RR ${p.cur}</div><div class="proj-score">${d.score}</div></div>
+        <div class="proj-cell"><div class="proj-cell-label">5 Overs</div><div class="proj-rr">${p.r5}</div><div class="proj-score">${p.s5||'—'}</div></div>
+        <div class="proj-cell"><div class="proj-cell-label">10 Overs</div><div class="proj-rr">${p.r10}</div><div class="proj-score">${p.s10||'—'}</div></div>
+        <div class="proj-cell"><div class="proj-cell-label">Full Match</div><div class="proj-rr">${p.r15}</div><div class="proj-score">${p.s15||'—'}</div></div>
+      </div>
+    </div>`;
+  }
+
+  sb.innerHTML = `
+    <div class="match-meta">
+      <div class="match-series">${d.seriesH || 'Thunderbolt T10 League 2026'}</div>
+      <div class="match-num">${d.matchNumH || '9th Match'}</div>
+    </div>
+    <div class="score-card">
+      <div class="teams-row">
+        <div class="team batting-team">
+          ${t1Logo ? `<img class="team-logo" src="${t1Logo}" onerror="this.style.display='none'" alt="">` : `<div class="team-logo-fallback">🏏</div>`}
+          <div class="team-details">
+            <div class="team-shortname">${batTeam}</div>
+            <div class="team-score-val">${d.score || '—'}</div>
+            <div class="team-overs">${d.overs ? d.overs+' Ov' : ''}</div>
+          </div>
+        </div>
+        <div class="vs-center">
+          <div class="vs-label">VS</div>
+          <div class="match-status-pill ${statusClass}">${statusText}</div>
+          <div class="crr-box"><small>CRR</small>${d.crr}</div>
+        </div>
+        <div class="team bowling-team">
+          ${t2Logo ? `<img class="team-logo" src="${t2Logo}" onerror="this.style.display='none'" alt="">` : `<div class="team-logo-fallback">🎯</div>`}
+          <div class="team-details">
+            <div class="team-shortname">${bowlTeam}</div>
+            <div class="team-score-val" style="font-size:20px;color:var(--muted)">BOWLING</div>
+            <div class="team-overs" style="color:var(--cyan)">Yet to bat</div>
+          </div>
+        </div>
+      </div>
+      ${d.tossText ? `<div class="toss-bar"><span class="toss-label">Toss</span>${d.tossText}</div>` : ''}
+      <div class="stats-bar">
+        <div class="stat-item"><div class="stat-label">Run Rate</div><div class="stat-value">${d.crr}</div></div>
+        <div class="stat-item"><div class="stat-label">Partnership</div><div class="stat-value">${d.partnership||'—'}</div></div>
+        <div class="stat-item"><div class="stat-label">Overs</div><div class="stat-value">${d.overs||'—'}</div></div>
+        <div class="stat-item"><div class="stat-label">Format</div><div class="stat-value" style="color:var(--gold)">T10</div></div>
+      </div>
+      <div class="players-section">
+        ${batHtml}${bowlHtml}
+      </div>
+      ${ballsHtml ? `<div class="over-row"><span class="over-tag">This Over</span>${ballsHtml}</div>` : ''}
+    </div>
+    ${projHtml}
+    <div class="commentary-section">
+      <div class="comm-header">
+        <div class="comm-title">📻 COMMENTARY</div>
+        <a href="${d.url}" target="_blank" class="crex-open-btn">OPEN ON CREX ↗</a>
+      </div>
+      <div style="padding:28px 20px;text-align:center;color:var(--muted);font-family:'Rajdhani',sans-serif;font-size:14px;">
+        Live commentary available at <a href="${d.url}" target="_blank" style="color:var(--cyan);font-weight:700">crex.com</a>
+      </div>
+    </div>`;
+}
+
+function showLoading() {
+  document.getElementById('scoreboard').style.display = 'none';
+  document.getElementById('stateContainer').style.display = 'block';
+  document.getElementById('stateContainer').innerHTML = `<div class="state-box"><div class="spinner"></div><div class="state-title" style="color:var(--cyan)">LOADING LIVE DATA</div><div class="state-msg">crex.com se data aa raha hai...</div></div>`;
+}
+
+function showError(url) {
+  document.getElementById('scoreboard').style.display = 'none';
+  document.getElementById('stateContainer').style.display = 'block';
+  document.getElementById('stateContainer').innerHTML = `<div class="state-box">
+    <div class="state-icon">⚠️</div>
+    <div class="state-title" style="color:var(--red)">DATA LOAD FAILED</div>
+    <div class="state-msg">CORS restriction ki wajah se direct fetch nahi hua.<br>Direct crex.com par jao live score dekhne ke liye.</div>
+    <a href="${url}" target="_blank" style="display:inline-block;margin-top:18px;color:var(--cyan);text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;border:1px solid rgba(24,232,255,0.3);padding:10px 24px;border-radius:9px;transition:all 0.2s">OPEN ON CREX.COM ↗</a>
+  </div>`;
+}
+
+function toggleAutoRefresh() {
+  autoRefresh = !autoRefresh;
+  document.getElementById('toggleEl').classList.toggle('on', autoRefresh);
+  document.getElementById('refreshHint').style.display = autoRefresh ? 'inline' : 'none';
+  document.getElementById('timerRow').style.display = autoRefresh ? 'flex' : 'none';
+  if (autoRefresh) startAuto(); else stopAuto();
+}
+
+function startAuto() {
+  stopAuto();
+  timerSec = 15;
+  autoInt = setInterval(() => {
+    const url = normalizeUrl(document.getElementById('matchUrl').value);
+    if (url) fetchAndRender(url);
+  }, 15000);
+  timerInt = setInterval(() => {
+    timerSec--;
+    if (timerSec <= 0) timerSec = 15;
+    document.getElementById('timerLabel').textContent = `Refreshing in ${timerSec}s`;
+    document.getElementById('timerFill').style.width = ((timerSec/15)*100) + '%';
+  }, 1000);
+}
+
+function stopAuto() {
+  if (autoInt) { clearInterval(autoInt); autoInt = null; }
+  if (timerInt) { clearInterval(timerInt); timerInt = null; }
+}
+
+// Enter key support
+document.getElementById('matchUrl').addEventListener('keydown', e => { if (e.key === 'Enter') loadMatch(); });
+
+// Auto load on start
+window.addEventListener('load', () => setTimeout(loadMatch, 500));
+</script>
+</body>
+</html>
