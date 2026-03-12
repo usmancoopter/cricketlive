@@ -4,210 +4,174 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>🏏 Cricket Live Dashboard</title>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&family=Barlow+Condensed:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#03070f; --bg2:#060d1a; --card:#0b1628; --card2:#0e1c30;
-  --green:#00e676; --cyan:#00d4ff; --gold:#ffc600; --red:#ff2d55;
-  --orange:#ff7300; --purple:#c084fc; --text:#e2f0ff; --muted:#3d6080;
-  --border:rgba(0,212,255,0.1); --b2:rgba(0,212,255,0.06);
+:root{
+  --bg:#03070e;--bg2:#070d1a;--card:#0b1525;--card2:#0d1b2e;
+  --green:#00e676;--cyan:#00cfff;--gold:#ffc400;--red:#ff2d55;
+  --orange:#ff6d00;--text:#e0efff;--muted:#3b5f7a;
+  --border:rgba(0,207,255,0.1);--b2:rgba(0,207,255,0.06);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
 body{background:var(--bg);font-family:'Barlow Condensed',sans-serif;color:var(--text);min-height:100vh;overflow-x:hidden}
-
-/* ── GRID BG ── */
-body::before{content:'';position:fixed;inset:0;
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
   background:
-    radial-gradient(ellipse 70% 50% at 15% 0%,rgba(0,212,255,0.05) 0%,transparent 60%),
-    radial-gradient(ellipse 60% 40% at 85% 100%,rgba(0,230,118,0.04) 0%,transparent 60%),
-    linear-gradient(rgba(0,212,255,0.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(0,212,255,0.025) 1px,transparent 1px);
-  background-size:100% 100%,100% 100%,56px 56px,56px 56px;
-  pointer-events:none;z-index:0}
+    radial-gradient(ellipse 65% 45% at 10% 0%,rgba(0,207,255,0.05) 0%,transparent 60%),
+    radial-gradient(ellipse 55% 40% at 90% 100%,rgba(0,230,118,0.04) 0%,transparent 60%),
+    linear-gradient(rgba(0,207,255,0.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,207,255,0.02) 1px,transparent 1px);
+  background-size:100% 100%,100% 100%,52px 52px,52px 52px}
 
-/* ── HEADER ── */
-.hdr{position:sticky;top:0;z-index:300;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;
-  background:rgba(3,7,15,0.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
-.logo{display:flex;align-items:center;gap:11px;text-decoration:none}
-.logo-ico{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#00e676,#00d4ff);
-  display:flex;align-items:center;justify-content:center;font-size:18px;
-  box-shadow:0 0 22px rgba(0,230,118,0.35),0 0 8px rgba(0,230,118,0.2)}
-.logo-txt{font-family:'Orbitron',monospace;font-size:16px;font-weight:900;letter-spacing:3px;
-  background:linear-gradient(90deg,#00e676,#00d4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hdr-r{display:flex;align-items:center;gap:12px}
-.live-badge{display:flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:300;height:58px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;background:rgba(3,7,14,0.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-ico{width:35px;height:35px;border-radius:9px;background:linear-gradient(135deg,#00e676,#00cfff);
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+  box-shadow:0 0 20px rgba(0,230,118,0.3)}
+.brand-name{font-family:'Orbitron',monospace;font-size:15px;font-weight:900;letter-spacing:3px;
+  background:linear-gradient(90deg,#00e676,#00cfff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hdr-r{display:flex;align-items:center;gap:10px}
+.live-pill{display:flex;align-items:center;gap:5px;padding:4px 11px;border-radius:20px;
   background:rgba(255,45,85,0.1);border:1px solid rgba(255,45,85,0.3);
   font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--red)}
-.ldot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);
-  animation:ldot 1.1s ease-in-out infinite}
-@keyframes ldot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:0.5}}
+.ldot{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 7px var(--red);animation:ld 1.1s infinite}
+@keyframes ld{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
 
-/* ── URL BOX ── */
-.url-wrap{position:relative;z-index:1;padding:22px 22px 0;max-width:960px;margin:0 auto}
-.url-card{background:var(--card);border:1px solid rgba(0,212,255,0.2);border-radius:16px;padding:18px 20px;
-  position:relative;overflow:hidden}
-.url-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,transparent,var(--cyan),transparent)}
+/* URL SECTION */
+.url-wrap{position:relative;z-index:1;padding:20px 20px 0;max-width:960px;margin:0 auto}
+.url-card{background:var(--card);border:1px solid rgba(0,207,255,0.18);border-radius:14px;padding:18px 20px;position:relative;overflow:hidden}
+.url-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),transparent)}
 .url-lbl{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--cyan);
   margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.url-lbl em{background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);
-  padding:2px 10px;border-radius:10px;font-style:normal}
-.url-row{display:flex;gap:9px}
-.url-in{flex:1;background:rgba(0,0,0,0.35);border:1px solid rgba(0,212,255,0.15);border-radius:10px;
-  padding:11px 14px;font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:500;color:var(--text);
-  outline:none;transition:border-color .2s,box-shadow .2s}
+.url-lbl span{background:rgba(0,207,255,0.09);border:1px solid rgba(0,207,255,0.2);padding:2px 10px;border-radius:8px}
+.url-row{display:flex;gap:8px}
+.url-in{flex:1;background:rgba(0,0,0,0.35);border:1px solid rgba(0,207,255,0.14);border-radius:9px;
+  padding:11px 14px;font-family:'Rajdhani',sans-serif;font-size:14px;color:var(--text);outline:none;
+  transition:border-color .2s,box-shadow .2s}
 .url-in::placeholder{color:var(--muted)}
-.url-in:focus{border-color:rgba(0,212,255,0.4);box-shadow:0 0 0 3px rgba(0,212,255,0.07)}
-.btn-load{background:linear-gradient(135deg,#00c864,#00d4ff);border:none;border-radius:10px;
-  padding:11px 26px;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;
-  color:#030810;cursor:pointer;white-space:nowrap;
-  box-shadow:0 4px 18px rgba(0,200,100,0.3);transition:all .2s}
-.btn-load:hover{transform:translateY(-1px);box-shadow:0 6px 26px rgba(0,200,100,0.45)}
-.btn-load:active{transform:scale(.97)}
-.btn-load:disabled{opacity:.5;pointer-events:none;cursor:not-allowed}
-.bot-row{display:flex;align-items:center;justify-content:space-between;margin-top:11px;flex-wrap:wrap;gap:8px}
-.ar-row{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;
+.url-in:focus{border-color:rgba(0,207,255,0.38);box-shadow:0 0 0 3px rgba(0,207,255,0.06)}
+.btn-go{background:linear-gradient(135deg,#00c85a,#00cfff);border:none;border-radius:9px;
+  padding:11px 24px;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:1.5px;
+  color:#030810;cursor:pointer;white-space:nowrap;box-shadow:0 4px 18px rgba(0,200,90,0.3);transition:all .2s}
+.btn-go:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(0,200,90,0.45)}
+.btn-go:active{transform:scale(.97)}
+.btn-go:disabled{opacity:.45;pointer-events:none}
+.bot-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;flex-wrap:wrap;gap:8px}
+.ar-row{display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;
   font-family:'Rajdhani',sans-serif;font-size:13px;color:var(--muted)}
-.tog{width:34px;height:19px;background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.18);
-  border-radius:10px;position:relative;transition:all .25s}
-.tog.on{background:rgba(0,230,118,0.18);border-color:var(--green)}
-.tog::after{content:'';position:absolute;left:3px;top:3px;width:11px;height:11px;
-  background:var(--muted);border-radius:50%;transition:all .25s}
-.tog.on::after{transform:translateX(15px);background:var(--green);box-shadow:0 0 7px var(--green)}
-.hint-txt{font-size:12px;color:var(--green);font-weight:600;display:none}
-.upd-txt{font-family:'Rajdhani',sans-serif;font-size:12px;color:var(--muted)}
+.tog{width:34px;height:19px;background:rgba(0,207,255,0.07);border:1px solid rgba(0,207,255,0.17);border-radius:10px;position:relative;transition:all .25s}
+.tog.on{background:rgba(0,230,118,0.17);border-color:var(--green)}
+.tog::after{content:'';position:absolute;left:3px;top:3px;width:11px;height:11px;background:var(--muted);border-radius:50%;transition:all .25s}
+.tog.on::after{transform:translateX(15px);background:var(--green);box-shadow:0 0 6px var(--green)}
+.ar-hint{font-size:12px;color:var(--green);font-weight:600;display:none}
+.upd-lbl{font-family:'Rajdhani',sans-serif;font-size:12px;color:var(--muted)}
 
-/* ── MAIN ── */
-.main{position:relative;z-index:1;max-width:960px;margin:20px auto;padding:0 22px 50px}
+/* MAIN */
+.main{position:relative;z-index:1;max-width:960px;margin:20px auto;padding:0 20px 50px}
 
-/* ── STATE BOXES ── */
-.state-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:60px 24px;text-align:center}
-.state-icon{font-size:52px;margin-bottom:14px}
-.state-ttl{font-family:'Orbitron',monospace;font-size:13px;font-weight:700;letter-spacing:2px;margin-bottom:8px}
-.state-msg{font-size:15px;color:var(--muted);line-height:1.5;max-width:420px;margin:0 auto}
-.spin{width:46px;height:46px;border:3px solid rgba(0,212,255,0.1);border-top-color:var(--cyan);
-  border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 14px}
-@keyframes spin{to{transform:rotate(360deg)}}
+/* STATES */
+.state-box{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:56px 24px;text-align:center}
+.si{font-size:50px;margin-bottom:14px}
+.st{font-family:'Orbitron',monospace;font-size:13px;font-weight:700;letter-spacing:2px;margin-bottom:8px}
+.sm{font-size:15px;color:var(--muted);line-height:1.55;max-width:400px;margin:0 auto}
+.spin{width:44px;height:44px;border:3px solid rgba(0,207,255,0.1);border-top-color:var(--cyan);border-radius:50%;animation:sp .7s linear infinite;margin:0 auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
 
-/* ── SCOREBOARD ── */
-#sb{animation:fadeUp .4s ease}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+/* SCOREBOARD */
+#sb{animation:fu .4s ease}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 
-/* MATCH META */
-.m-meta{background:linear-gradient(90deg,rgba(6,13,26,.98),rgba(11,22,40,.98));
-  border:1px solid var(--border);border-radius:16px 16px 0 0;
-  padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.m-series{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
-.m-num{font-family:'Orbitron',monospace;font-size:10px;color:var(--cyan);
-  background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.18);padding:3px 10px;border-radius:8px}
+.m-meta{background:linear-gradient(90deg,rgba(6,12,24,.98),rgba(10,20,36,.98));
+  border:1px solid var(--border);border-radius:14px 14px 0 0;padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.m-ser{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.m-num{font-family:'Orbitron',monospace;font-size:10px;color:var(--cyan);background:rgba(0,207,255,0.08);border:1px solid rgba(0,207,255,0.18);padding:3px 10px;border-radius:7px}
 
-/* SCORE CARD */
 .s-card{background:var(--card);border:1px solid var(--border);border-top:none;position:relative;overflow:hidden}
-.s-card::after{content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse 80% 50% at 50% -5%,rgba(0,212,255,0.025) 0%,transparent 70%);pointer-events:none}
 
-/* TEAMS */
-.teams-row{display:grid;grid-template-columns:1fr 140px 1fr;align-items:center;padding:26px 22px 16px;gap:12px}
+/* TEAMS ROW */
+.teams-row{display:grid;grid-template-columns:1fr 148px 1fr;align-items:center;padding:26px 22px 18px;gap:12px}
 .team{display:flex;align-items:center;gap:12px}
-.team.bowl{flex-direction:row-reverse}
-.t-logo{width:54px;height:54px;border-radius:50%;background:var(--bg2);
-  border:2px solid rgba(255,255,255,0.07);object-fit:contain;padding:4px;flex-shrink:0;
-  transition:box-shadow .3s}
-.t-logo:hover{box-shadow:0 0 20px rgba(0,212,255,0.25)}
-.t-logo-fb{width:54px;height:54px;border-radius:50%;background:var(--bg2);
-  border:2px solid rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;
-  font-size:24px;flex-shrink:0}
+.team.bwl{flex-direction:row-reverse}
+.t-logo{width:52px;height:52px;border-radius:50%;background:var(--bg2);border:2px solid rgba(255,255,255,0.07);object-fit:contain;padding:4px;flex-shrink:0;transition:box-shadow .3s}
+.t-logo:hover{box-shadow:0 0 18px rgba(0,207,255,0.22)}
+.t-logo-fb{width:52px;height:52px;border-radius:50%;background:var(--bg2);border:2px solid rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
 .t-det{flex:1;min-width:0}
-.team.bowl .t-det{text-align:right}
-.t-name{font-family:'Orbitron',monospace;font-size:15px;font-weight:900;color:var(--text);letter-spacing:1px;line-height:1}
-.t-score{font-family:'Orbitron',monospace;font-size:34px;font-weight:900;color:var(--gold);
-  line-height:1;letter-spacing:1px;text-shadow:0 0 28px rgba(255,198,0,0.4);margin:4px 0 2px}
+.team.bwl .t-det{text-align:right}
+.t-name{font-family:'Orbitron',monospace;font-size:14px;font-weight:900;color:var(--text);letter-spacing:1px;line-height:1}
+.t-sc{font-family:'Orbitron',monospace;font-size:32px;font-weight:900;color:var(--gold);line-height:1;letter-spacing:1px;text-shadow:0 0 26px rgba(255,196,0,0.35);margin:4px 0 2px}
 .t-ov{font-family:'Rajdhani',sans-serif;font-size:13px;color:var(--muted);font-weight:600}
-
 .vs-c{display:flex;flex-direction:column;align-items:center;gap:8px}
 .vs-lbl{font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:3px}
-.st-pill{font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;
-  padding:5px 14px;border-radius:20px;text-align:center;text-transform:uppercase;white-space:nowrap}
-.st-live{background:rgba(255,45,85,0.15);border:1px solid rgba(255,45,85,0.4);color:var(--red);
-  animation:stPulse 2s infinite}
-@keyframes stPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,45,85,0.3)}50%{box-shadow:0 0 0 5px rgba(255,45,85,0)}}
-.st-done{background:rgba(0,230,118,0.1);border:1px solid rgba(0,230,118,0.3);color:var(--green)}
-.st-up{background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);color:var(--cyan)}
+.st-pill{font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;padding:5px 13px;border-radius:20px;text-align:center;text-transform:uppercase;white-space:nowrap}
+.st-live{background:rgba(255,45,85,0.14);border:1px solid rgba(255,45,85,0.38);color:var(--red);animation:stP 2s infinite}
+@keyframes stP{0%,100%{box-shadow:0 0 0 0 rgba(255,45,85,0.3)}50%{box-shadow:0 0 0 5px rgba(255,45,85,0)}}
+.st-done{background:rgba(0,230,118,0.1);border:1px solid rgba(0,230,118,0.28);color:var(--green)}
 .crr-b{font-family:'Orbitron',monospace;font-size:14px;font-weight:700;color:var(--cyan);text-align:center}
 .crr-b small{display:block;font-family:'Rajdhani',sans-serif;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1.5px;margin-bottom:1px}
 
-/* TOSS */
-.toss-b{margin:0 20px 14px;background:rgba(255,198,0,0.04);border:1px solid rgba(255,198,0,0.1);
-  border-radius:8px;padding:8px 14px;font-family:'Rajdhani',sans-serif;font-size:14px;color:var(--muted);
-  display:flex;align-items:center;gap:8px}
-.toss-lbl{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--gold);
-  background:rgba(255,198,0,0.1);padding:2px 8px;border-radius:4px;text-transform:uppercase;flex-shrink:0}
+.toss-b{margin:0 20px 14px;background:rgba(255,196,0,0.04);border:1px solid rgba(255,196,0,0.1);border-radius:8px;padding:8px 14px;font-family:'Rajdhani',sans-serif;font-size:14px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.toss-lbl{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--gold);background:rgba(255,196,0,0.1);padding:2px 8px;border-radius:4px;text-transform:uppercase;flex-shrink:0}
 
 /* STATS BAR */
-.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);
-  border-top:1px solid var(--b2);border-bottom:1px solid var(--b2);background:rgba(0,0,0,0.1)}
-.si{padding:11px 10px;text-align:center;border-right:1px solid var(--b2)}
-.si:last-child{border-right:none}
-.si-lbl{font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
-.si-val{font-family:'Orbitron',monospace;font-size:15px;font-weight:700;color:var(--cyan)}
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--b2);border-bottom:1px solid var(--b2);background:rgba(0,0,0,0.1)}
+.si2{padding:11px 10px;text-align:center;border-right:1px solid var(--b2)}
+.si2:last-child{border-right:none}
+.si-l{font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
+.si-v{font-family:'Orbitron',monospace;font-size:15px;font-weight:700;color:var(--cyan)}
 
-/* PLAYERS SECTION */
+/* PLAYERS */
 .players-sec{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--b2)}
-.p-block{padding:18px 15px;border-right:1px solid var(--b2);position:relative;
-  background:linear-gradient(180deg,rgba(0,212,255,0.01) 0%,transparent 100%);
-  transition:background .2s;overflow:hidden}
-.p-block:last-child{border-right:none}
-.p-block:hover{background:rgba(0,212,255,0.025)}
+.p-blk{padding:18px 15px 16px;border-right:1px solid var(--b2);position:relative;transition:background .2s;overflow:hidden}
+.p-blk:last-child{border-right:none}
+.p-blk:hover{background:rgba(0,207,255,0.02)}
 
-/* PLAYER AVATAR */
-.p-avatar-wrap{display:flex;align-items:flex-end;gap:0;margin-bottom:12px;position:relative;height:72px}
-.p-avatar{width:60px;height:60px;border-radius:50%;object-fit:cover;position:relative;z-index:2;
-  border:2px solid rgba(255,255,255,0.1);background:var(--bg2);
-  box-shadow:0 4px 16px rgba(0,0,0,0.4);transition:all .3s;flex-shrink:0}
-.p-block:hover .p-avatar{transform:scale(1.05);box-shadow:0 6px 24px rgba(0,212,255,0.2)}
-.p-jersey{width:40px;height:40px;object-fit:contain;position:absolute;left:38px;bottom:0;z-index:3;
-  filter:drop-shadow(0 2px 6px rgba(0,0,0,0.5));transition:transform .3s}
-.p-block:hover .p-jersey{transform:scale(1.08) rotate(-3deg)}
-.p-avatar-fb{width:60px;height:60px;border-radius:50%;background:var(--card2);
-  display:flex;align-items:center;justify-content:center;font-size:26px;
-  border:2px solid rgba(255,255,255,0.08);flex-shrink:0}
+/* ANIMATED PLAYER AVATAR */
+.av-wrap{position:relative;width:72px;height:72px;margin-bottom:12px}
+.av-glow{position:absolute;inset:-4px;border-radius:50%;opacity:0;transition:opacity .3s}
+.p-blk:hover .av-glow{opacity:1}
+.av-glow.bat-glow{background:radial-gradient(circle,rgba(255,196,0,0.25),transparent 70%)}
+.av-glow.bowl-glow{background:radial-gradient(circle,rgba(0,230,118,0.2),transparent 70%)}
+.av-ring{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;transition:border-color .3s,box-shadow .3s}
+.p-blk:hover .av-ring.bat-ring{border-color:rgba(255,196,0,0.5);box-shadow:0 0 16px rgba(255,196,0,0.2)}
+.p-blk:hover .av-ring.bowl-ring{border-color:rgba(0,230,118,0.5);box-shadow:0 0 16px rgba(0,230,118,0.2)}
+.av-img{width:68px;height:68px;border-radius:50%;object-fit:cover;background:var(--card2);position:absolute;top:2px;left:2px;
+  animation:avIn .5s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes avIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.av-fb{width:68px;height:68px;border-radius:50%;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:28px;position:absolute;top:2px;left:2px;animation:avIn .5s cubic-bezier(.34,1.56,.64,1) both}
 
-.p-role{display:inline-flex;align-items:center;gap:4px;font-family:'Rajdhani',sans-serif;
-  font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
-  padding:3px 9px;border-radius:5px;margin-bottom:8px}
-.r-bat{background:rgba(255,198,0,0.1);border:1px solid rgba(255,198,0,0.22);color:var(--gold)}
-.r-bowl{background:rgba(0,230,118,0.08);border:1px solid rgba(0,230,118,0.22);color:var(--green)}
-.p-name{font-size:16px;font-weight:700;color:var(--text);margin-bottom:5px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.p-sc{font-family:'Orbitron',monospace;font-size:24px;font-weight:900;line-height:1;margin-bottom:8px}
-.sc-bat{color:var(--gold);text-shadow:0 0 18px rgba(255,198,0,0.3)}
-.sc-bowl{color:var(--green);text-shadow:0 0 18px rgba(0,230,118,0.3)}
-.p-chips{display:flex;flex-wrap:wrap;gap:5px}
-.chip{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;color:var(--muted);
-  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);
-  padding:2px 8px;border-radius:4px}
+/* Jersey badge */
+.jersey-badge{position:absolute;bottom:-4px;right:-8px;width:34px;height:34px;object-fit:contain;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,0.5));
+  animation:jIn .6s .1s cubic-bezier(.34,1.56,.64,1) both;transition:transform .3s}
+.p-blk:hover .jersey-badge{transform:scale(1.12) rotate(-4deg)}
+@keyframes jIn{from{opacity:0;transform:scale(.5) rotate(20deg)}to{opacity:1;transform:scale(1) rotate(0deg)}}
+
+.p-role{display:inline-flex;align-items:center;gap:4px;font-family:'Rajdhani',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 9px;border-radius:5px;margin-bottom:8px}
+.r-bat{background:rgba(255,196,0,0.1);border:1px solid rgba(255,196,0,0.22);color:var(--gold)}
+.r-bowl{background:rgba(0,230,118,0.08);border:1px solid rgba(0,230,118,0.2);color:var(--green)}
+.p-nm{font-size:16px;font-weight:700;color:var(--text);margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-sc2{font-family:'Orbitron',monospace;font-size:23px;font-weight:900;line-height:1;margin-bottom:8px;
+  animation:scIn .5s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes scIn{from{opacity:0;transform:scale(.8) translateY(5px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.bat-sc{color:var(--gold);text-shadow:0 0 16px rgba(255,196,0,0.3)}
+.bowl-sc{color:var(--green);text-shadow:0 0 16px rgba(0,230,118,0.25)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:600;color:var(--muted);background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);padding:2px 8px;border-radius:4px}
 .chip b{color:var(--text);font-weight:700}
 
 /* OVER BALLS */
-.ov-row{border-top:1px solid var(--b2);padding:11px 18px;display:flex;align-items:center;gap:7px;
-  background:rgba(0,0,0,0.1);flex-wrap:wrap}
-.ov-tag{font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-right:3px}
-.ball{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;cursor:default;
-  transition:transform .15s,box-shadow .15s}
+.ov-row{border-top:1px solid var(--b2);padding:11px 18px;display:flex;align-items:center;gap:7px;background:rgba(0,0,0,0.1);flex-wrap:wrap}
+.ov-tag{font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-right:4px}
+.ball{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;cursor:default;transition:transform .15s}
 .ball:hover{transform:scale(1.18)}
 .b0{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);color:var(--muted)}
-.b1,.b2,.b3{background:rgba(0,212,255,0.11);border:1px solid rgba(0,212,255,0.25);color:var(--cyan)}
-.b4{background:rgba(0,230,118,0.16);border:1px solid rgba(0,230,118,0.38);color:var(--green);box-shadow:0 0 8px rgba(0,230,118,0.15)}
-.b6{background:rgba(255,198,0,0.16);border:1px solid rgba(255,198,0,0.38);color:var(--gold);box-shadow:0 0 10px rgba(255,198,0,0.2)}
-.bW{background:rgba(255,45,85,0.18);border:1px solid rgba(255,45,85,0.4);color:var(--red);box-shadow:0 0 10px rgba(255,45,85,0.18)}
-.bX{background:rgba(255,115,0,0.14);border:1px solid rgba(255,115,0,0.3);color:var(--orange)}
-
-/* RESULT */
-.result-bar{margin:0 20px 14px;padding:12px 18px;border-radius:10px;text-align:center;
-  font-family:'Orbitron',monospace;font-size:13px;font-weight:700;letter-spacing:1px;color:var(--green);
-  background:linear-gradient(135deg,rgba(0,230,118,0.08),rgba(0,212,255,0.08));border:1px solid rgba(0,230,118,0.22)}
+.b1{background:rgba(0,207,255,0.1);border:1px solid rgba(0,207,255,0.24);color:var(--cyan)}
+.b4{background:rgba(0,230,118,0.15);border:1px solid rgba(0,230,118,0.36);color:var(--green);box-shadow:0 0 8px rgba(0,230,118,0.12)}
+.b6{background:rgba(255,196,0,0.15);border:1px solid rgba(255,196,0,0.36);color:var(--gold);box-shadow:0 0 10px rgba(255,196,0,0.18)}
+.bW{background:rgba(255,45,85,0.16);border:1px solid rgba(255,45,85,0.38);color:var(--red);box-shadow:0 0 10px rgba(255,45,85,0.15)}
+.bX{background:rgba(255,109,0,0.13);border:1px solid rgba(255,109,0,0.28);color:var(--orange)}
 
 /* PROJECTED */
 .proj-sec{background:var(--card);border:1px solid var(--border);border-top:none;padding:16px 20px}
@@ -216,93 +180,74 @@ body::before{content:'';position:fixed;inset:0;
 .proj-c{background:rgba(0,0,0,0.18);border:1px solid var(--b2);border-radius:10px;padding:12px 8px;text-align:center}
 .proj-cl{font-family:'Rajdhani',sans-serif;font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
 .proj-rr{font-family:'Orbitron',monospace;font-size:12px;font-weight:700;color:var(--cyan);margin-bottom:3px}
-.proj-sc{font-family:'Orbitron',monospace;font-size:20px;font-weight:900;color:var(--gold)}
+.proj-sc3{font-family:'Orbitron',monospace;font-size:20px;font-weight:900;color:var(--gold)}
 
-/* COMM SECTION */
-.comm-sec{background:var(--card);border:1px solid var(--border);border-top:none;border-radius:0 0 18px 18px}
+/* COMMENTARY / FOOTER */
+.comm-sec{background:var(--card);border:1px solid var(--border);border-top:none;border-radius:0 0 16px 16px}
 .comm-hdr{padding:12px 20px;border-bottom:1px solid var(--b2);display:flex;align-items:center;justify-content:space-between}
 .comm-ttl{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--cyan)}
-.crex-btn{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;color:var(--cyan);
-  text-decoration:none;border:1px solid rgba(0,212,255,0.22);padding:5px 14px;border-radius:7px;transition:all .2s}
-.crex-btn:hover{background:rgba(0,212,255,0.08);box-shadow:0 0 14px rgba(0,212,255,0.1)}
-.comm-body{padding:24px 20px;text-align:center;font-family:'Rajdhani',sans-serif;font-size:14px;color:var(--muted)}
+.crex-btn{font-family:'Rajdhani',sans-serif;font-size:12px;font-weight:700;color:var(--cyan);text-decoration:none;border:1px solid rgba(0,207,255,0.22);padding:5px 14px;border-radius:7px;transition:all .2s}
+.crex-btn:hover{background:rgba(0,207,255,0.08)}
+.comm-body{padding:22px 20px;text-align:center;font-family:'Rajdhani',sans-serif;font-size:14px;color:var(--muted)}
 .comm-body a{color:var(--cyan);font-weight:700;text-decoration:none}
 
 /* TIMER */
-.tmr-row{display:flex;align-items:center;gap:10px;margin-top:13px;padding:0 2px;
-  font-family:'Rajdhani',sans-serif;font-size:12px;color:var(--muted)}
+.tmr-row{display:flex;align-items:center;gap:10px;margin-top:12px;padding:0 2px;font-family:'Rajdhani',sans-serif;font-size:12px;color:var(--muted)}
 .tmr-wrap{flex:1;height:3px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden}
 .tmr-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));border-radius:3px;transition:width 1s linear}
 
-/* ENTRY ANIMATIONS */
-.anim-in{animation:aIn .45s ease both}
-.anim-in:nth-child(1){animation-delay:.05s}
-.anim-in:nth-child(2){animation-delay:.1s}
-.anim-in:nth-child(3){animation-delay:.15s}
-@keyframes aIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+/* ANIM DELAYS */
+.d1{animation-delay:.06s}.d2{animation-delay:.12s}.d3{animation-delay:.18s}
 
-/* SCORE COUNTER ANIMATION */
-@keyframes countUp{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
-.score-anim{animation:countUp .5s cubic-bezier(.34,1.56,.64,1) both}
-
-/* PULSE ON UPDATE */
-@keyframes flashGold{0%,100%{box-shadow:none}40%{box-shadow:0 0 30px rgba(255,198,0,0.4)}}
-.flash{animation:flashGold .6s ease}
-
-/* RESPONSIVE */
-@media(max-width:680px){
-  .teams-row{grid-template-columns:1fr 80px 1fr;gap:6px;padding:18px 14px 14px}
-  .t-score{font-size:24px}.t-logo,.t-logo-fb{width:40px;height:40px;font-size:18px}
+@media(max-width:660px){
+  .teams-row{grid-template-columns:1fr 76px 1fr;gap:6px;padding:16px 13px 14px}
+  .t-sc{font-size:24px}.t-logo,.t-logo-fb{width:38px;height:38px;font-size:17px}
   .players-sec{grid-template-columns:1fr}
-  .p-block{border-right:none;border-bottom:1px solid var(--b2)}
+  .p-blk{border-right:none;border-bottom:1px solid var(--b2)}
   .stats-bar{grid-template-columns:repeat(2,1fr)}
   .proj-grid{grid-template-columns:repeat(2,1fr)}
-  .url-wrap,.main{padding-left:14px;padding-right:14px}
-  .hdr{padding:0 14px}
+  .url-wrap,.main{padding-left:13px;padding-right:13px}
 }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
 <div class="hdr">
-  <a class="logo" href="#">
-    <div class="logo-ico">🏏</div>
-    <div class="logo-txt">CREX LIVE</div>
+  <a class="brand" href="#">
+    <div class="brand-ico">🏏</div>
+    <div class="brand-name">CREX LIVE</div>
   </a>
   <div class="hdr-r">
-    <div class="live-badge"><div class="ldot"></div>LIVE</div>
+    <div class="live-pill"><div class="ldot"></div>LIVE</div>
   </div>
 </div>
 
-<!-- URL INPUT -->
 <div class="url-wrap">
   <div class="url-card">
-    <div class="url-lbl"><em>CREX MATCH LINK</em> — Koi bhi crex.com match link paste karo</div>
+    <div class="url-lbl"><span>CREX MATCH LINK</span> — Koi bhi crex.com scoreboard link paste karo</div>
     <div class="url-row">
       <input class="url-in" id="urlIn" type="text"
         placeholder="https://crex.com/scoreboard/.../live"
         value="https://crex.com/scoreboard/10TH/2F6/9th-Match/1F3/1F1/mm-vs-tnt-9th-match-thunderbolt-t10-league-2026/live"/>
-      <button class="btn-load" id="btnLoad" onclick="loadMatch()">▶ LOAD</button>
+      <button class="btn-go" id="btnGo" onclick="loadMatch()">▶ LOAD</button>
     </div>
     <div class="bot-row">
       <div class="ar-row" onclick="toggleAR()">
         <div class="tog" id="tog"></div>
         <span>Auto Refresh</span>
-        <span class="hint-txt" id="hintTxt">● har 20s</span>
+        <span class="ar-hint" id="arHint">● har 20s</span>
       </div>
-      <div class="upd-txt" id="updTxt"></div>
+      <div class="upd-lbl" id="updLbl"></div>
     </div>
   </div>
 </div>
 
-<!-- MAIN -->
 <div class="main">
   <div id="sc">
     <div class="state-box">
-      <div class="state-icon">🏏</div>
-      <div class="state-ttl" style="color:var(--cyan)">READY</div>
-      <div class="state-msg">Upar crex.com match link paste karo aur LOAD dabao — live score aa jayega</div>
+      <div class="si">🏏</div>
+      <div class="st" style="color:var(--cyan)">READY</div>
+      <div class="sm">Upar crex.com match link paste karo aur LOAD dabao</div>
     </div>
   </div>
   <div id="sb" style="display:none"></div>
@@ -313,209 +258,139 @@ body::before{content:'';position:fixed;inset:0;
 </div>
 
 <script>
-// ── CONFIG ──
-const PROXY1 = 'https://api.allorigins.win/get?url=';
-const PROXY2 = 'https://corsproxy.io/?';
-let autoOn = false, autoInt = null, tmrInt = null, tmrSec = 20;
-let lastData = null;
+// ──────────────────────────────────────────
+// Claude API fetches crex.com — NO CORS issue
+// ──────────────────────────────────────────
+let autoOn=false,autoInt=null,tmrInt=null,tmrSec=20;
 
-// ── URL NORMALIZE ──
 function normUrl(u){
-  u = u.trim();
-  if(!u.startsWith('http')) u = 'https://'+u;
-  u = u.replace(/\/(scorecard|info|commentary)(\?.*)?$/, '/live');
-  if(u.includes('/scoreboard/') && !/\/(live|scorecard|info|commentary)(\?.*)?$/.test(u)) u += '/live';
+  u=u.trim();
+  if(!u.startsWith('http')) u='https://'+u;
+  u=u.replace(/\/(scorecard|info|commentary)(\?.*)?$/,'/live');
+  if(u.includes('/scoreboard/')&&!/\/(live|scorecard|info|commentary)/.test(u)) u+='/live';
   return u;
 }
 
-// ── LOAD ──
 async function loadMatch(){
-  const raw = document.getElementById('urlIn').value;
-  if(!raw.trim()){ alert('Crex.com match link daalen'); return; }
-  const url = normUrl(raw);
-  document.getElementById('urlIn').value = url;
-  const btn = document.getElementById('btnLoad');
-  btn.disabled = true; btn.textContent = '⏳';
-  await fetchRender(url);
-  btn.disabled = false; btn.textContent = '▶ LOAD';
+  const raw=document.getElementById('urlIn').value;
+  if(!raw.trim()){alert('Crex.com match link daalen');return;}
+  const url=normUrl(raw);
+  document.getElementById('urlIn').value=url;
+  const btn=document.getElementById('btnGo');
+  btn.disabled=true;btn.textContent='⏳';
+  await fetchViaClaude(url);
+  btn.disabled=false;btn.textContent='▶ LOAD';
 }
 
-// ── FETCH ──
-async function fetchRender(url){
+async function fetchViaClaude(matchUrl){
   showLoading();
-  let html = '';
-  // Try proxy 1
   try{
-    const r = await fetch(PROXY1 + encodeURIComponent(url), {signal: AbortSignal.timeout(12000)});
-    if(r.ok){ const j = await r.json(); html = j.contents || ''; }
-  }catch(e){}
+    const prompt = `Fetch the live cricket scorecard from this URL: ${matchUrl}
 
-  // Try proxy 2 if first failed
-  if(!html || html.length < 500){
-    try{
-      const r = await fetch(PROXY2 + encodeURIComponent(url), {signal: AbortSignal.timeout(12000)});
-      if(r.ok) html = await r.text();
-    }catch(e){}
-  }
-
-  if(!html || html.length < 200){
-    showError(url); return;
-  }
-
-  const data = parse(html, url);
-  lastData = data;
-  render(data);
-  const n = new Date();
-  document.getElementById('updTxt').textContent = 'Updated: '+n.toLocaleTimeString('en-PK',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+Return ONLY a valid JSON object (no markdown, no explanation) with this exact structure:
+{
+  "matchTitle": "MM vs TNT, 9th T10, Thunderbolt T10 2026",
+  "series": "Thunderbolt T10 League 2026",
+  "matchNum": "9th Match",
+  "battingTeam": "MM",
+  "bowlingTeam": "TNT",
+  "score": "14-0",
+  "overs": "1.0",
+  "crr": "14.00",
+  "toss": "MM opt to Bat",
+  "partnership": "14(6)",
+  "status": "live",
+  "team1Code": "1F3",
+  "team2Code": "1F1",
+  "batsmen": [
+    {
+      "name": "Atul Chandela",
+      "shortName": "A Chandela",
+      "playerCode": "NEA",
+      "runs": "8",
+      "balls": "4",
+      "fours": "2",
+      "sixes": "0",
+      "sr": "200.00",
+      "onStrike": true
+    },
+    {
+      "name": "Sumit Nagar",
+      "shortName": "S Nagar",
+      "playerCode": "N68",
+      "runs": "5",
+      "balls": "2",
+      "fours": "1",
+      "sixes": "0",
+      "sr": "250.00",
+      "onStrike": false
+    }
+  ],
+  "bowler": {
+    "name": "Lokender Tomar",
+    "shortName": "L Tomar",
+    "playerCode": "NDG",
+    "teamCode": "1F1",
+    "wickets": "0",
+    "runs": "0",
+    "overs": "0.0",
+    "econ": "0.00"
+  },
+  "thisOver": ["4","1","4","0","4","wd","0"],
+  "projected": {
+    "currentRR": "14.00",
+    "rr5": "13.00",
+    "rr10": "16.00",
+    "scores5overs": "70",
+    "scores10overs": "140"
+  },
+  "lastWicket": ""
 }
 
-// ── PARSE ──
-function parse(html, url){
-  const doc = (new DOMParser()).parseFromString(html,'text/html');
-  const txt = (doc.body ? doc.body.innerText : '').replace(/\s{3,}/g,'\n');
+Extract real data from the page. Player codes come from cricketvectors.akamaized.net image URLs on the page.`;
 
-  // Title
-  const tM = html.match(/<title[^>]*>([^<]+)<\/title>/i);
-  const pgTitle = tM ? tM[1].replace('- CREX','').trim() : '';
-
-  // H1
-  const h1M = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
-  const heading = h1M ? h1M[1].replace(/<[^>]+>/g,'').replace(' live','').trim() : '';
-
-  // Score & overs from title "MM 14-0 (1.0)"
-  const sM = pgTitle.match(/(\w+)\s+([\d]+-[\d]+)\s*\(([\d.]+)\)/);
-  const batTeamCode = sM ? sM[1] : '';
-  const score = sM ? sM[2] : '';
-  const overs = sM ? sM[3] : '';
-
-  // CRR
-  const crrM = txt.match(/CRR\s*[:\s]+([\d.]+)/i);
-  const crr = crrM ? crrM[1] : '—';
-
-  // Toss
-  const tosM = txt.match(/([\w\s]+)\s+opt to\s+(Bat|Bowl)/i);
-  const toss = tosM ? `${tosM[1].trim()} opt to ${tosM[2]}` : '';
-
-  // Partnership
-  const psM = txt.match(/P['']ship\s*[:\s]+([\d]+)\s*\(([\d]+)\)/i);
-  const pship = psM ? `${psM[1]}(${psM[2]})` : '';
-
-  // ── PLAYER AVATARS from HTML ──
-  // Crex uses: cricketvectors.akamaized.net/players/org/[CODE].png
-  const avatars = {};
-  const jerseys = {};
-  const avReg = /cricketvectors\.akamaized\.net\/players\/org\/([A-Z0-9]+)\.png[^"]*"\s+(?:title|alt)="([^"]+)"/gi;
-  let avM;
-  while((avM = avReg.exec(html)) !== null){
-    const code = avM[1], nameRaw = avM[2];
-    const shortName = nameRaw.replace(' Logo','').replace(' Jersy','').trim();
-    avatars[shortName] = `https://cricketvectors.akamaized.net/players/org/${code}.png`;
-  }
-  // Jerseys: /jersey/limited/org/[TEAM].png
-  const jerReg = /cricketvectors\.akamaized\.net\/jersey\/limited\/org\/([A-Z0-9]+)\.png[^"]*"[^>]*(?:title|alt)="([^"]+)"/gi;
-  let jerM;
-  while((jerM = jerReg.exec(html)) !== null){
-    jerseys[jerM[2].trim()] = `https://cricketvectors.akamaized.net/jersey/limited/org/${jerM[1]}.png`;
-  }
-
-  // Get all avatar img tags more broadly
-  const imgReg = /src="(https:\/\/cricketvectors\.akamaized\.net\/players\/org\/[A-Z0-9]+\.png)"[^>]*(?:title|alt)="([^"]+)"/gi;
-  let imgM;
-  while((imgM = imgReg.exec(html)) !== null){
-    const nameRaw = imgM[2].replace(' Logo','').trim();
-    avatars[nameRaw] = imgM[1];
-  }
-
-  // ── BATSMEN ──
-  // From HTML: look for player links with stats
-  const batsmenData = [];
-  // Pattern: [A Chandela](url)\n8(4)\n4s: 2\n6s: 0\nSR:200.00
-  const batTxtReg = /([A-Z][a-z]+ [A-Z][a-z]+)\n(\d+)\((\d+)\)\n4s:\s+([\d]+)\n6s:\s+([\d]+)\nSR:([\d.]+)/g;
-  let btM;
-  while((btM = batTxtReg.exec(txt)) !== null){
-    batsmenData.push({name:btM[1],runs:btM[2],balls:btM[3],fours:btM[4],sixes:btM[5],sr:btM[6]});
-  }
-
-  // Also try alt format
-  if(batsmenData.length === 0){
-    const batReg2 = /([A-Z][a-z]+ [A-Z][a-z]+)\s+(\d+)\s*\((\d+)\)\s+4s:\s+([\d]+)\s+6s:\s+([\d]+)\s+SR:([\d.]+)/g;
-    let m2;
-    while((m2 = batReg2.exec(txt)) !== null){
-      batsmenData.push({name:m2[1],runs:m2[2],balls:m2[3],fours:m2[4],sixes:m2[5],sr:m2[6]});
-    }
-  }
-
-  // ── BOWLER ──
-  const bowlerData = [];
-  const bowlReg = /([A-Z][a-z]+ [A-Z][a-z]+)\n(\d+)-(\d+)\(([\d.]+)\)\nEcon:\s+([\d.]+)/g;
-  let bwM;
-  while((bwM = bowlReg.exec(txt)) !== null){
-    bowlerData.push({name:bwM[1],wkts:bwM[2],runs:bwM[3],ov:bwM[4],econ:bwM[5]});
-  }
-  if(bowlerData.length===0){
-    const bwR2 = /([A-Z][a-z]+ [A-Z][a-z]+)\s+(\d+)-(\d+)\s*\(([\d.]+)\)\s+Econ:\s+([\d.]+)/g;
-    let bw2;
-    while((bw2=bwR2.exec(txt))!==null){
-      bowlerData.push({name:bw2[1],wkts:bw2[2],runs:bw2[3],ov:bw2[4],econ:bw2[5]});
-    }
-  }
-
-  // Assign avatars to players
-  const assignAvatar = (name) => {
-    // Try exact, then first+last initial match
-    if(avatars[name]) return avatars[name];
-    const parts = name.split(' ');
-    const short = parts[0][0]+' '+parts[parts.length-1];
-    if(avatars[short]) return avatars[short];
-    // Try any key that contains the last name
-    const last = parts[parts.length-1];
-    for(const k in avatars){ if(k.toLowerCase().includes(last.toLowerCase())) return avatars[k]; }
-    return '';
-  };
-  batsmenData.forEach(b => b.avatar = assignAvatar(b.name));
-  bowlerData.forEach(b => b.avatar = assignAvatar(b.name));
-
-  // ── OVER BALLS ──
-  const overBalls = [];
-  const ovM = txt.match(/Over\s+\d+\n([\s\S]{0,200}?)=\s*\d+/);
-  if(ovM){
-    ovM[1].trim().split(/\s+/).forEach(v=>{
-      if(/^(wd|nb|W|\d)$/i.test(v.trim())) overBalls.push(v.trim());
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        tools: [{type:"web_search_20250305",name:"web_search"}],
+        messages: [{role:"user",content: prompt}]
+      })
     });
+
+    if(!res.ok) throw new Error('API '+res.status);
+    const apiData = await res.json();
+
+    // Extract text from response (handle tool use blocks)
+    let txt = '';
+    for(const block of apiData.content){
+      if(block.type==='text') txt += block.text;
+    }
+
+    // Clean and parse JSON
+    txt = txt.replace(/```json\n?/g,'').replace(/```\n?/g,'').trim();
+    // Find JSON object
+    const jStart = txt.indexOf('{');
+    const jEnd = txt.lastIndexOf('}');
+    if(jStart===-1||jEnd===-1) throw new Error('No JSON in response');
+    const data = JSON.parse(txt.slice(jStart, jEnd+1));
+
+    render(data, matchUrl);
+    const n=new Date();
+    document.getElementById('updLbl').textContent='Updated: '+n.toLocaleTimeString();
+
+  } catch(e) {
+    console.error(e);
+    showError(matchUrl, e.message);
   }
-
-  // ── PROJECTED ──
-  let proj = null;
-  const pjM = txt.match(/([\d.]+)\*\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/);
-  if(pjM){
-    proj = {cur:pjM[1],r5:pjM[2],r10:pjM[3],r15:pjM[4]};
-    const sc2 = txt.match(/(\d{2,3})\s+(\d{2,3})\s+(\d{2,3})\s+(\d{2,3})/);
-    if(sc2){proj.s5=sc2[1];proj.s10=sc2[2];proj.s15=sc2[3];}
-  }
-
-  // ── TEAM INFO ──
-  const hp = heading.split(',');
-  const teamsH = hp[0]||'';
-  const matchNum = hp[1]?hp[1].trim():'';
-  const series = hp[2]?hp[2].trim():'';
-  const tP = teamsH.split(' vs ');
-  const t1 = tP[0]?tP[0].trim():batTeamCode;
-  const t2 = tP[1]?tP[1].trim():'TBD';
-
-  // Team logos from URL
-  const up = url.split('/');
-  const t1code = up[7]||''; const t2code = up[8]||'';
-
-  // Batting team = one with score shown
-  const isBat1 = pgTitle.startsWith(t1)||pgTitle.startsWith(batTeamCode);
-  const batTeam = isBat1?t1:t2;
-  const bowlTeam = isBat1?t2:t1;
-  const batCode = isBat1?t1code:t2code;
-  const bowlCode = isBat1?t2code:t1code;
-
-  return {pgTitle,heading,t1,t2,matchNum,series,batTeam,bowlTeam,batCode,bowlCode,
-    score,overs,crr,toss,pship,batsmenData,bowlerData,overBalls,proj,url,avatars,jerseys};
 }
+
+// ── AVATAR URLS ──
+function playerAvatarUrl(code){ return code ? `https://cricketvectors.akamaized.net/players/org/${code}.png` : ''; }
+function jerseyUrl(teamCode){ return teamCode ? `https://cricketvectors.akamaized.net/jersey/limited/org/${teamCode}.png` : ''; }
+function teamLogoUrl(code){ return code ? `https://cricketvectors.akamaized.net/Teams/${code}.png` : ''; }
 
 // ── BALL CLASS ──
 function bc(v){
@@ -527,132 +402,128 @@ function bc(v){
   return 'b1';
 }
 
-// ── AVATAR HTML ──
-function avatarHtml(player, role){
-  const av = player.avatar || '';
-  const emoji = role==='bat' ? '🏏' : '⚡';
-  if(av){
-    return `<div class="p-avatar-wrap">
-      <img class="p-avatar" src="${av}" onerror="this.src=''" alt="${player.name}"
-        style="background:var(--card2)">
-    </div>`;
-  }
-  return `<div class="p-avatar-wrap">
-    <div class="p-avatar-fb">${emoji}</div>
+// ── PLAYER BLOCK ──
+function playerBlock(p, role, delay){
+  const av = playerAvatarUrl(p.playerCode);
+  const jer = jerseyUrl(p.teamCode || (role==='bat' ? '' : ''));
+  const ringCls = role==='bat' ? 'bat-ring' : 'bowl-ring';
+  const glowCls = role==='bat' ? 'bat-glow' : 'bowl-glow';
+  const roleCls = role==='bat' ? 'r-bat' : 'r-bowl';
+  const scCls   = role==='bat' ? 'bat-sc' : 'bowl-sc';
+  const roleEmoji = role==='bat' ? '🏏' : '⚡';
+  const roleLabel = role==='bat'
+    ? `🏏 BATSMAN${p.onStrike?' ★':''}`
+    : '⚡ BOWLER';
+
+  const avatarInner = av
+    ? `<img class="av-img" src="${av}" onerror="this.outerHTML='<div class=av-fb>${roleEmoji}</div>'" alt="${p.name}">`
+    : `<div class="av-fb">${roleEmoji}</div>`;
+
+  const jerseyHtml = jer
+    ? `<img class="jersey-badge" src="${jer}" onerror="this.style.display='none'" alt="jersey">`
+    : '';
+
+  const scoreHtml = role==='bat'
+    ? `${p.runs}<span style="font-size:14px;color:var(--muted);font-family:'Barlow Condensed'">(${p.balls})</span>`
+    : `${p.wickets}-${p.runs}<span style="font-size:14px;color:var(--muted)">(${p.overs})</span>`;
+
+  const chipsHtml = role==='bat'
+    ? `<div class="chip">4s <b>${p.fours}</b></div><div class="chip">6s <b>${p.sixes}</b></div><div class="chip">SR <b>${p.sr}</b></div>`
+    : `<div class="chip">ECON <b>${p.econ}</b></div><div class="chip">OV <b>${p.overs}</b></div>`;
+
+  return `<div class="p-blk d${delay}" style="animation:fu .4s ${delay*.08}s ease both">
+    <div class="av-wrap">
+      <div class="av-glow ${glowCls}"></div>
+      <div class="av-ring ${ringCls}"></div>
+      ${avatarInner}
+      ${jerseyHtml}
+    </div>
+    <div class="p-role ${roleCls}">${roleLabel}</div>
+    <div class="p-nm">${p.name}</div>
+    <div class="p-sc2 ${scCls}">${scoreHtml}</div>
+    <div class="chips">${chipsHtml}</div>
   </div>`;
 }
 
 // ── RENDER ──
-function render(d){
-  document.getElementById('sc').style.display = 'none';
-  const sb = document.getElementById('sb');
-  sb.style.display = 'block';
+function render(d, matchUrl){
+  document.getElementById('sc').style.display='none';
+  const sb=document.getElementById('sb');
+  sb.style.display='block';
 
-  const t1Logo = d.batCode ? `https://cricketvectors.akamaized.net/Teams/${d.batCode}.png` : '';
-  const t2Logo = d.bowlCode ? `https://cricketvectors.akamaized.net/Teams/${d.bowlCode}.png` : '';
+  const t1Logo = teamLogoUrl(d.team1Code);
+  const t2Logo = teamLogoUrl(d.team2Code);
 
-  const isLive = /live/i.test(d.pgTitle) || d.crr !== '—';
-  const stClass = isLive ? 'st-live' : 'st-done';
-  const stTxt = isLive ? '● LIVE' : 'COMPLETED';
+  const stClass = d.status==='live' ? 'st-live' : 'st-done';
+  const stTxt   = d.status==='live' ? '● LIVE' : 'COMPLETED';
 
-  // Batsmen blocks
-  let batHtml = '';
-  const batSlots = d.batsmenData.length >= 2 ? d.batsmenData.slice(0,2) :
-                   d.batsmenData.length === 1 ? [d.batsmenData[0], {name:'—',runs:'—',balls:'—',fours:'-',sixes:'-',sr:'-',avatar:''}] :
-                   [{name:'—',runs:'—',balls:'—',fours:'-',sixes:'-',sr:'-',avatar:''},{name:'—',runs:'—',balls:'—',fours:'-',sixes:'-',sr:'-',avatar:''}];
+  // Batsmen
+  const batsmen = (d.batsmen||[]).slice(0,2);
+  while(batsmen.length<2) batsmen.push({name:'—',runs:'—',balls:'—',fours:'-',sixes:'-',sr:'-',playerCode:''});
+  const bat1 = playerBlock(batsmen[0],'bat',1);
+  const bat2 = playerBlock(batsmen[1],'bat',2);
 
-  batSlots.forEach((b,i)=>{
-    batHtml += `<div class="p-block anim-in">
-      ${avatarHtml(b,'bat')}
-      <div class="p-role r-bat">🏏 BATSMAN${i===0?' ★':''}</div>
-      <div class="p-name">${b.name}</div>
-      <div class="p-sc sc-bat score-anim">${b.runs}<span style="font-size:14px;color:var(--muted);font-family:'Barlow Condensed'">(${b.balls})</span></div>
-      <div class="p-chips">
-        <div class="chip">4s <b>${b.fours}</b></div>
-        <div class="chip">6s <b>${b.sixes}</b></div>
-        <div class="chip">SR <b>${b.sr}</b></div>
-      </div>
-    </div>`;
-  });
-
-  // Bowler block
-  let bowlHtml = '';
-  if(d.bowlerData.length>0){
-    const bw = d.bowlerData[0];
-    bowlHtml = `<div class="p-block anim-in">
-      ${avatarHtml(bw,'bowl')}
-      <div class="p-role r-bowl">⚡ BOWLER</div>
-      <div class="p-name">${bw.name}</div>
-      <div class="p-sc sc-bowl score-anim">${bw.wkts}-${bw.runs}<span style="font-size:14px;color:var(--muted)">(${bw.ov})</span></div>
-      <div class="p-chips">
-        <div class="chip">ECON <b>${bw.econ}</b></div>
-        <div class="chip">OV <b>${bw.ov}</b></div>
-      </div>
-    </div>`;
-  } else {
-    bowlHtml = `<div class="p-block anim-in">
-      <div class="p-avatar-wrap"><div class="p-avatar-fb">⚡</div></div>
-      <div class="p-role r-bowl">⚡ BOWLER</div>
-      <div class="p-name" style="color:var(--muted)">—</div>
-    </div>`;
-  }
+  // Bowler
+  const bowlerObj = d.bowler || {name:'—',wickets:'—',runs:'—',overs:'—',econ:'—',playerCode:''};
+  const bowl1 = playerBlock(bowlerObj,'bowl',3);
 
   // Balls
-  const ballsHtml = d.overBalls.map(v=>`<div class="ball ${bc(v)}">${v==='wd'?'Wd':v}</div>`).join('');
+  const ballsHtml = (d.thisOver||[]).map(v=>`<div class="ball ${bc(v)}">${v==='wd'?'Wd':v}</div>`).join('');
 
   // Projected
-  let projHtml = '';
-  if(d.proj){
-    const p = d.proj;
-    projHtml = `<div class="proj-sec">
+  let projHtml='';
+  if(d.projected){
+    const p=d.projected;
+    projHtml=`<div class="proj-sec">
       <div class="proj-ttl">📊 Projected Score</div>
       <div class="proj-grid">
-        <div class="proj-c"><div class="proj-cl">Current</div><div class="proj-rr">RR ${p.cur}</div><div class="proj-sc">${d.score||'—'}</div></div>
-        <div class="proj-c"><div class="proj-cl">5 Overs</div><div class="proj-rr">${p.r5}</div><div class="proj-sc">${p.s5||'—'}</div></div>
-        <div class="proj-c"><div class="proj-cl">10 Overs</div><div class="proj-rr">${p.r10}</div><div class="proj-sc">${p.s10||'—'}</div></div>
-        <div class="proj-c"><div class="proj-cl">Full</div><div class="proj-rr">${p.r15}</div><div class="proj-sc">${p.s15||'—'}</div></div>
+        <div class="proj-c"><div class="proj-cl">Current</div><div class="proj-rr">RR ${p.currentRR}</div><div class="proj-sc3">${d.score||'—'}</div></div>
+        <div class="proj-c"><div class="proj-cl">5 Overs</div><div class="proj-rr">${p.rr5}</div><div class="proj-sc3">${p.scores5overs||'—'}</div></div>
+        <div class="proj-c"><div class="proj-cl">10 Overs</div><div class="proj-rr">${p.rr10}</div><div class="proj-sc3">${p.scores10overs||'—'}</div></div>
+        <div class="proj-c"><div class="proj-cl">Full Match</div><div class="proj-rr">—</div><div class="proj-sc3">—</div></div>
       </div>
     </div>`;
   }
 
-  sb.innerHTML = `
-    <div class="m-meta anim-in">
-      <div class="m-series">${d.series||'Thunderbolt T10 League 2026'}</div>
-      <div class="m-num">${d.matchNum||'Match'}</div>
+  sb.innerHTML=`
+    <div class="m-meta" style="animation:fu .35s ease both">
+      <div class="m-ser">${d.series||''}</div>
+      <div class="m-num">${d.matchNum||''}</div>
     </div>
     <div class="s-card">
       <div class="teams-row">
         <div class="team bat">
-          ${t1Logo?`<img class="t-logo" src="${t1Logo}" onerror="this.outerHTML='<div class=t-logo-fb>🏏</div>'" alt="${d.batTeam}">`:`<div class="t-logo-fb">🏏</div>`}
+          ${t1Logo?`<img class="t-logo" src="${t1Logo}" onerror="this.outerHTML='<div class=t-logo-fb>🏏</div>'" alt="">`:`<div class="t-logo-fb">🏏</div>`}
           <div class="t-det">
-            <div class="t-name">${d.batTeam}</div>
-            <div class="t-score score-anim">${d.score||'—'}</div>
+            <div class="t-name">${d.battingTeam||'—'}</div>
+            <div class="t-sc" style="animation:scIn .5s ease both">${d.score||'—'}</div>
             <div class="t-ov">${d.overs?d.overs+' Ov':''}</div>
           </div>
         </div>
         <div class="vs-c">
           <div class="vs-lbl">VS</div>
           <div class="st-pill ${stClass}">${stTxt}</div>
-          <div class="crr-b"><small>CRR</small>${d.crr}</div>
+          <div class="crr-b"><small>CRR</small>${d.crr||'—'}</div>
         </div>
-        <div class="team bowl">
-          ${t2Logo?`<img class="t-logo" src="${t2Logo}" onerror="this.outerHTML='<div class=t-logo-fb>🎯</div>'" alt="${d.bowlTeam}">`:`<div class="t-logo-fb">🎯</div>`}
+        <div class="team bwl">
+          ${t2Logo?`<img class="t-logo" src="${t2Logo}" onerror="this.outerHTML='<div class=t-logo-fb>🎯</div>'" alt="">`:`<div class="t-logo-fb">🎯</div>`}
           <div class="t-det">
-            <div class="t-name">${d.bowlTeam}</div>
-            <div class="t-score" style="font-size:19px;color:var(--muted)">BOWLING</div>
+            <div class="t-name">${d.bowlingTeam||'—'}</div>
+            <div class="t-sc" style="font-size:18px;color:var(--muted)">BOWLING</div>
             <div class="t-ov" style="color:var(--cyan)">Yet to bat</div>
           </div>
         </div>
       </div>
       ${d.toss?`<div class="toss-b"><span class="toss-lbl">TOSS</span>${d.toss}</div>`:''}
-      <div class="stats-bar anim-in">
-        <div class="si"><div class="si-lbl">Run Rate</div><div class="si-val">${d.crr}</div></div>
-        <div class="si"><div class="si-lbl">Partnership</div><div class="si-val">${d.pship||'—'}</div></div>
-        <div class="si"><div class="si-lbl">Overs</div><div class="si-val">${d.overs||'—'}</div></div>
-        <div class="si"><div class="si-lbl">Format</div><div class="si-val" style="color:var(--gold)">T10</div></div>
+      ${d.lastWicket?`<div class="toss-b" style="border-color:rgba(255,45,85,.15);background:rgba(255,45,85,.04)"><span class="toss-lbl" style="color:var(--red);background:rgba(255,45,85,.1)">LAST W</span>${d.lastWicket}</div>`:''}
+      <div class="stats-bar">
+        <div class="si2"><div class="si-l">Run Rate</div><div class="si-v">${d.crr||'—'}</div></div>
+        <div class="si2"><div class="si-l">Partnership</div><div class="si-v">${d.partnership||'—'}</div></div>
+        <div class="si2"><div class="si-l">Overs</div><div class="si-v">${d.overs||'—'}</div></div>
+        <div class="si2"><div class="si-l">Format</div><div class="si-v" style="color:var(--gold)">T10</div></div>
       </div>
       <div class="players-sec">
-        ${batHtml}${bowlHtml}
+        ${bat1}${bat2}${bowl1}
       </div>
       ${ballsHtml?`<div class="ov-row"><span class="ov-tag">This Over</span>${ballsHtml}</div>`:''}
     </div>
@@ -660,68 +531,59 @@ function render(d){
     <div class="comm-sec">
       <div class="comm-hdr">
         <div class="comm-ttl">📻 COMMENTARY</div>
-        <a href="${d.url}" target="_blank" class="crex-btn">CREX PAR DEKHO ↗</a>
+        <a href="${matchUrl}" target="_blank" class="crex-btn">CREX PAR DEKHO ↗</a>
       </div>
-      <div class="comm-body">Live commentary ke liye <a href="${d.url}" target="_blank">crex.com</a> par jao</div>
+      <div class="comm-body">Full commentary ke liye <a href="${matchUrl}" target="_blank">crex.com</a> par jao</div>
     </div>`;
 }
 
-// ── LOADING / ERROR ──
 function showLoading(){
   document.getElementById('sb').style.display='none';
-  const sc = document.getElementById('sc');
+  const sc=document.getElementById('sc');
   sc.style.display='block';
   sc.innerHTML=`<div class="state-box"><div class="spin"></div>
-    <div class="state-ttl" style="color:var(--cyan)">LOADING LIVE DATA</div>
-    <div class="state-msg">crex.com se data fetch ho raha hai...</div></div>`;
+    <div class="st" style="color:var(--cyan)">LOADING LIVE DATA</div>
+    <div class="sm">Claude crex.com se data fetch kar raha hai...</div></div>`;
 }
 
-function showError(url){
+function showError(url, msg){
   document.getElementById('sb').style.display='none';
-  const sc = document.getElementById('sc');
+  const sc=document.getElementById('sc');
   sc.style.display='block';
   sc.innerHTML=`<div class="state-box">
-    <div class="state-icon">⚠️</div>
-    <div class="state-ttl" style="color:var(--red)">FETCH FAILED</div>
-    <div class="state-msg">Browser CORS restriction ki wajah se direct data nahi mila.<br>
-    Crex.com React app hai jo API block karti hai.<br><br>
-    <strong style="color:var(--text)">Solution:</strong> Neeche button se directly crex.com par jao ya match link dobara check karo.</div>
-    <a href="${url}" target="_blank" style="display:inline-block;margin-top:18px;color:var(--cyan);text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;border:1px solid rgba(0,212,255,0.3);padding:10px 24px;border-radius:9px">CREX PAR SEEDHA DEKHO ↗</a>
+    <div class="si">⚠️</div>
+    <div class="st" style="color:var(--red)">ERROR</div>
+    <div class="sm">${msg||'Data load nahi hua'}<br><br>Match direct crex.com par dekho:</div>
+    <a href="${url}" target="_blank" style="display:inline-block;margin-top:16px;color:var(--cyan);text-decoration:none;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;border:1px solid rgba(0,207,255,0.3);padding:10px 24px;border-radius:9px">CREX.COM PAR JAO ↗</a>
   </div>`;
 }
 
-// ── AUTO REFRESH ──
+// AUTO REFRESH
 function toggleAR(){
-  autoOn = !autoOn;
+  autoOn=!autoOn;
   document.getElementById('tog').classList.toggle('on',autoOn);
-  document.getElementById('hintTxt').style.display = autoOn?'inline':'none';
-  document.getElementById('tmrRow').style.display = autoOn?'flex':'none';
-  autoOn ? startAR() : stopAR();
+  document.getElementById('arHint').style.display=autoOn?'inline':'none';
+  document.getElementById('tmrRow').style.display=autoOn?'flex':'none';
+  autoOn?startAR():stopAR();
 }
 function startAR(){
   stopAR(); tmrSec=20;
-  autoInt = setInterval(()=>{
-    const url = normUrl(document.getElementById('urlIn').value);
-    if(url) fetchRender(url);
+  autoInt=setInterval(()=>{
+    const url=normUrl(document.getElementById('urlIn').value);
+    if(url) fetchViaClaude(url);
   },20000);
-  timerTick();
-  tmrInt = setInterval(timerTick,1000);
-}
-function timerTick(){
-  tmrSec--;
-  if(tmrSec<=0) tmrSec=20;
-  document.getElementById('tmrLbl').textContent = `Refreshing in ${tmrSec}s`;
-  document.getElementById('tmrFill').style.width = ((tmrSec/20)*100)+'%';
+  tmrInt=setInterval(()=>{
+    tmrSec--; if(tmrSec<=0) tmrSec=20;
+    document.getElementById('tmrLbl').textContent=`Refreshing in ${tmrSec}s`;
+    document.getElementById('tmrFill').style.width=((tmrSec/20)*100)+'%';
+  },1000);
 }
 function stopAR(){
   if(autoInt){clearInterval(autoInt);autoInt=null;}
   if(tmrInt){clearInterval(tmrInt);tmrInt=null;}
 }
 
-// Enter key
-document.getElementById('urlIn').addEventListener('keydown',e=>{ if(e.key==='Enter') loadMatch(); });
-
-// Auto load on start
+document.getElementById('urlIn').addEventListener('keydown',e=>{if(e.key==='Enter')loadMatch();});
 window.addEventListener('load',()=>setTimeout(loadMatch,400));
 </script>
 </body>
